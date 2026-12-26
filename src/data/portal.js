@@ -44,9 +44,12 @@ export const teamLevels = [
     memberCount: 6,
     volume: 2480,
     members: [
-      { name: "Priya Shah", rank: "Bronze", joined: "Jan 2026", volume: 980 },
-      { name: "Marcus Lee", rank: "Bronze", joined: "Feb 2026", volume: 760 },
-      { name: "Sofia Almeida", rank: "Silver", joined: "Nov 2025", volume: 740 }
+      { id: "PT-1033", name: "Priya Shah", rank: "Bronze", joined: "Jan 2026", volume: 620, sponsorId: "PT-1042", sponsorName: "Jordan Ellis", status: "Active" },
+      { id: "PT-1057", name: "Marcus Lee", rank: "Bronze", joined: "Feb 2026", volume: 520, sponsorId: "PT-1042", sponsorName: "Jordan Ellis", status: "Active" },
+      { id: "PT-1062", name: "Sofia Almeida", rank: "Silver", joined: "Nov 2025", volume: 480, sponsorId: "PT-1042", sponsorName: "Jordan Ellis", status: "Active" },
+      { id: "PT-1048", name: "Daniel Okafor", rank: "Bronze", joined: "Mar 2026", volume: 360, sponsorId: "PT-1042", sponsorName: "Jordan Ellis", status: "Active" },
+      { id: "PT-1051", name: "Mei Lin", rank: "Bronze", joined: "Apr 2026", volume: 280, sponsorId: "PT-1042", sponsorName: "Jordan Ellis", status: "Active" },
+      { id: "PT-1065", name: "Hannah Cole", rank: "Bronze", joined: "May 2026", volume: 220, sponsorId: "PT-1042", sponsorName: "Jordan Ellis", status: "Active" }
     ]
   },
   {
@@ -55,9 +58,15 @@ export const teamLevels = [
     memberCount: 9,
     volume: 2140,
     members: [
-      { name: "Ethan Brooks", rank: "Bronze", joined: "Mar 2026", volume: 520 },
-      { name: "Nadia Karim", rank: "Bronze", joined: "Apr 2026", volume: 460 },
-      { name: "Lucas Meyer", rank: "Bronze", joined: "May 2026", volume: 410 }
+      { id: "PT-1074", name: "Ethan Brooks", rank: "Bronze", joined: "Mar 2026", volume: 320, sponsorId: "PT-1033", sponsorName: "Priya Shah", status: "Active" },
+      { id: "PT-1090", name: "Nadia Karim", rank: "Bronze", joined: "Apr 2026", volume: 290, sponsorId: "PT-1033", sponsorName: "Priya Shah", status: "Active" },
+      { id: "PT-1079", name: "Lucas Meyer", rank: "Bronze", joined: "May 2026", volume: 280, sponsorId: "PT-1057", sponsorName: "Marcus Lee", status: "Active" },
+      { id: "PT-1082", name: "Chloe Bennett", rank: "Bronze", joined: "Jun 2026", volume: 260, sponsorId: "PT-1057", sponsorName: "Marcus Lee", status: "Active" },
+      { id: "PT-1086", name: "Tomás Silva", rank: "Bronze", joined: "Jul 2026", volume: 240, sponsorId: "PT-1062", sponsorName: "Sofia Almeida", status: "Active" },
+      { id: "PT-1089", name: "Aiko Tanaka", rank: "Bronze", joined: "Aug 2026", volume: 230, sponsorId: "PT-1062", sponsorName: "Sofia Almeida", status: "Active" },
+      { id: "PT-1093", name: "Ben Osei", rank: "Bronze", joined: "Sep 2026", volume: 200, sponsorId: "PT-1048", sponsorName: "Daniel Okafor", status: "Active" },
+      { id: "PT-1097", name: "Ravi Patel", rank: "Bronze", joined: "Oct 2026", volume: 180, sponsorId: "PT-1051", sponsorName: "Mei Lin", status: "Active" },
+      { id: "PT-1100", name: "Lena Fischer", rank: "Bronze", joined: "Nov 2026", volume: 140, sponsorId: "PT-1065", sponsorName: "Hannah Cole", status: "Active" }
     ]
   },
   {
@@ -66,8 +75,11 @@ export const teamLevels = [
     memberCount: 5,
     volume: 1650,
     members: [
-      { name: "Chloe Bennett", rank: "Bronze", joined: "Jun 2026", volume: 610 },
-      { name: "Tomás Silva", rank: "Bronze", joined: "Jul 2026", volume: 480 }
+      { id: "PT-1119", name: "Isabella Rossi", rank: "Bronze", joined: "Jul 2026", volume: 610, sponsorId: "PT-1079", sponsorName: "Lucas Meyer", status: "Active" },
+      { id: "PT-1121", name: "Kwame Mensah", rank: "Bronze", joined: "Aug 2026", volume: 480, sponsorId: "PT-1090", sponsorName: "Nadia Karim", status: "Active" },
+      { id: "PT-1123", name: "Sara Lindberg", rank: "Bronze", joined: "Sep 2026", volume: 260, sponsorId: "PT-1074", sponsorName: "Ethan Brooks", status: "Active" },
+      { id: "PT-1125", name: "Diego Morales", rank: "Bronze", joined: "Oct 2026", volume: 170, sponsorId: "PT-1086", sponsorName: "Tomás Silva", status: "Active" },
+      { id: "PT-1127", name: "Yuki Sato", rank: "Bronze", joined: "Nov 2026", volume: 130, sponsorId: "PT-1089", sponsorName: "Aiko Tanaka", status: "Active" }
     ]
   },
   {
@@ -76,8 +88,9 @@ export const teamLevels = [
     memberCount: 3,
     volume: 1290,
     members: [
-      { name: "Aiko Tanaka", rank: "Bronze", joined: "Aug 2026", volume: 540 },
-      { name: "Ben Osei", rank: "Bronze", joined: "Sep 2026", volume: 420 }
+      { id: "PT-1120", name: "Amara Nwosu", rank: "Bronze", joined: "Sep 2026", volume: 540, sponsorId: "PT-1119", sponsorName: "Isabella Rossi", status: "Active" },
+      { id: "PT-1122", name: "Felix Bauer", rank: "Bronze", joined: "Oct 2026", volume: 420, sponsorId: "PT-1121", sponsorName: "Kwame Mensah", status: "Active" },
+      { id: "PT-1124", name: "Nour Haddad", rank: "Bronze", joined: "Oct 2026", volume: 330, sponsorId: "PT-1123", sponsorName: "Sara Lindberg", status: "Active" }
     ]
   },
   {
@@ -86,7 +99,7 @@ export const teamLevels = [
     memberCount: 1,
     volume: 900,
     members: [
-      { name: "Ravi Patel", rank: "Bronze", joined: "Oct 2026", volume: 900 }
+      { id: "PT-1126", name: "Victor Holm", rank: "Gold", joined: "Nov 2026", volume: 900, sponsorId: "PT-1120", sponsorName: "Amara Nwosu", status: "Active" }
     ]
   }
 ];

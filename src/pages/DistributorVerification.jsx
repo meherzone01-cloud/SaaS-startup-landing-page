@@ -127,10 +127,8 @@ const DistributorVerification = () => {
           </div>
 
           <p className="mt-5 text-sm text-base-500">
-            This demo connects to the admin queue.{" "}
-            <RouteLink to="/admin/verification" className="font-semibold text-brand-600">
-              Open admin review
-            </RouteLink>
+            Reviewer decisions are made by Solenne staff with secure console access. Approving or
+            rejecting your packet updates the status shown here.
           </p>
         </Panel>
 

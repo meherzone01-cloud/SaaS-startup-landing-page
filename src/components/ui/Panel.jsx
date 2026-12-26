@@ -1,5 +1,5 @@
-const Panel = ({ title, description, action, className = "", children }) => (
-  <section className={`rounded-2xl border border-base-200 bg-white p-6 shadow-soft ${className}`}>
+const Panel = ({ id, title, description, action, className = "", children }) => (
+  <section id={id} className={`min-w-0 rounded-2xl border border-base-200 bg-white p-6 shadow-soft ${className}`}>
     {title || action ? (
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>

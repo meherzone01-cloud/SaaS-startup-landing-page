@@ -5,7 +5,7 @@ import FadeIn from "../ui/FadeIn.jsx";
 import SectionHeading from "../ui/SectionHeading.jsx";
 
 const FAQ = () => (
-  <section id="faq" className="bg-base-50 py-20">
+  <section id="faq" className="bg-white py-20">
     <Container>
       <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
         <SectionHeading

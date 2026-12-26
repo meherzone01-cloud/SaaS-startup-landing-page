@@ -8,7 +8,7 @@ import StatusBadge from "../components/ui/StatusBadge.jsx";
 import { formatDate } from "../lib/format.js";
 import { useDemoStore } from "../state/DemoStore.jsx";
 
-const filters = ["All", "In review", "Approved", "Rejected"];
+const filters = ["All", "Not submitted", "In review", "Approved", "Rejected"];
 
 const initials = (name) =>
   name

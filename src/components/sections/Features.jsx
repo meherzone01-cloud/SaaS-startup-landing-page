@@ -4,7 +4,7 @@ import FadeIn from "../ui/FadeIn.jsx";
 import SectionHeading from "../ui/SectionHeading.jsx";
 
 const Features = () => (
-  <section id="features" className="bg-base-50 py-20">
+  <section id="features" className="bg-white py-20">
     <Container>
       <div className="flex flex-col gap-12">
         <SectionHeading

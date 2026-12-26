@@ -13,14 +13,21 @@ const statusTones = {
   Approved: "success",
   Complete: "success",
   Active: "success",
+  Read: "success",
   Shipped: "info",
+  New: "info",
   "In review": "warning",
   Pending: "warning",
   "Pending review": "warning",
   "Pending clearance": "warning",
+  "Pending approval": "warning",
   Processing: "warning",
+  "Not submitted": "warning",
+  "Not started": "muted",
+  Inactive: "muted",
   Rejected: "dark",
-  Inactive: "muted"
+  Cancelled: "dark",
+  Void: "dark"
 };
 
 const StatusBadge = ({ children, tone }) => (

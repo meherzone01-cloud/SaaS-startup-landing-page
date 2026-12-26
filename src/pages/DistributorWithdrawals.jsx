@@ -101,12 +101,6 @@ const DistributorWithdrawals = () => {
                   >
                     View verification
                   </RouteLink>
-                  <RouteLink
-                    to="/admin/verification"
-                    className="font-semibold text-highlight-900 underline underline-offset-4"
-                  >
-                    Open admin review
-                  </RouteLink>
                 </div>
               </div>
             </div>

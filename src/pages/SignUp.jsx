@@ -1,122 +1,221 @@
 import { useState } from "react";
-import { Lock, Mail, User } from "lucide-react";
+import { BadgeCheck, HeartHandshake, ShoppingBag } from "lucide-react";
 import Button from "../components/ui/Button.jsx";
 import Notice from "../components/ui/Notice.jsx";
+import { Alert, Input, Select, checkClass } from "../components/ui/Field.jsx";
+import { countries } from "../data/operations.js";
 import { RouteLink, useRouter } from "../router/Router.jsx";
+import { useDemoStore } from "../state/DemoStore.jsx";
+
+const accountTypes = [
+  {
+    key: "customer",
+    label: "Shop as a customer",
+    hint: "Orders, rewards & profile",
+    icon: ShoppingBag
+  },
+  {
+    key: "distributor",
+    label: "Share as a distributor",
+    hint: "Referral link, team & commissions",
+    icon: HeartHandshake
+  }
+];
 
 const SignUp = () => {
   const { navigate } = useRouter();
+  const { registerCustomer, registerDistributor } = useDemoStore();
   const [accountType, setAccountType] = useState("distributor");
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    password: "",
+    country: "United States",
+    sponsorCode: ""
+  });
+  const [agreed, setAgreed] = useState(false);
+  const [error, setError] = useState("");
+  const isDistributor = accountType === "distributor";
+
+  const update = (key) => (event) => {
+    setForm((prev) => ({ ...prev, [key]: event.target.value }));
+    setError("");
+  };
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    navigate(accountType === "customer" ? "/dashboard" : "/distributor");
+    setError("");
+    if (!agreed) {
+      setError("Please confirm you understand this is a demo and accept the Terms and Privacy Policy.");
+      return;
+    }
+    const result = isDistributor
+      ? registerDistributor({
+          name: form.name,
+          email: form.email,
+          password: form.password,
+          country: form.country,
+          sponsorCode: form.sponsorCode
+        })
+      : registerCustomer({
+          name: form.name,
+          email: form.email,
+          password: form.password
+        });
+
+    if (!result.ok) {
+      setError(result.error);
+      return;
+    }
+    navigate(isDistributor ? "/distributor" : "/dashboard");
   };
 
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="font-display text-3xl font-semibold text-base-900">Join Solenne</h2>
+        <h2 className="font-display text-3xl font-semibold text-base-900">
+          {isDistributor ? "Become a distributor" : "Create a customer account"}
+        </h2>
         <p className="mt-2 text-sm text-base-600">
-          Create a demo account as a customer or a distributor — no real onboarding required.
+          {isDistributor
+            ? "Register as a Solenne partner. You'll receive a unique distributor ID and referral link straight away; the team reviews every application before your workspace unlocks."
+            : "Create a free customer account to place demo orders, track deliveries, and collect loyalty points."}
         </p>
       </div>
 
-      <Notice title="Demo sign-up">
-        This is a front-end demo with no backend connection. Use dummy details to preview a
-        dashboard.
+      <Notice title="Demo registration">
+        This is a front-end demo with no backend connection. Use sample details — data lives only
+        in this browser tab and resets on refresh.
       </Notice>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <label className="block text-sm font-medium text-base-700">
-          Full name
-          <div className="mt-2 flex items-center gap-2 rounded-xl border border-base-200 bg-white px-3 py-2">
-            <User className="h-4 w-4 text-base-400" />
-            <input
-              type="text"
-              placeholder="Jordan Ellis"
-              className="w-full border-0 bg-transparent text-sm text-base-900 outline-none"
-              required
-            />
-          </div>
-        </label>
-        <label className="block text-sm font-medium text-base-700">
-          Email address
-          <div className="mt-2 flex items-center gap-2 rounded-xl border border-base-200 bg-white px-3 py-2">
-            <Mail className="h-4 w-4 text-base-400" />
-            <input
-              type="email"
-              placeholder="jordan@example.com"
-              className="w-full border-0 bg-transparent text-sm text-base-900 outline-none"
-              required
-            />
-          </div>
-        </label>
-        <label className="block text-sm font-medium text-base-700">
-          Password
-          <div className="mt-2 flex items-center gap-2 rounded-xl border border-base-200 bg-white px-3 py-2">
-            <Lock className="h-4 w-4 text-base-400" />
-            <input
-              type="password"
-              placeholder="Create a password"
-              className="w-full border-0 bg-transparent text-sm text-base-900 outline-none"
-              required
-            />
-          </div>
-        </label>
-        <fieldset>
-          <legend className="text-sm font-medium text-base-700">I want to</legend>
-          <div className="mt-2 grid gap-3 sm:grid-cols-2">
-            <label
-              className={`flex cursor-pointer items-start gap-2 rounded-xl border px-3 py-3 text-sm transition ${
-                accountType === "distributor"
-                  ? "border-brand-300 bg-brand-50 text-brand-700"
+      <div className="grid gap-3 sm:grid-cols-2" role="group" aria-label="Account type">
+        {accountTypes.map((entry) => {
+          const Icon = entry.icon;
+          const active = accountType === entry.key;
+          return (
+            <button
+              key={entry.key}
+              type="button"
+              aria-pressed={active}
+              onClick={() => {
+                setAccountType(entry.key);
+                setError("");
+              }}
+              className={`flex items-start gap-3 rounded-2xl border px-4 py-3 text-left text-sm transition ${
+                active
+                  ? "border-brand-300 bg-brand-50 text-brand-700 shadow-soft"
                   : "border-base-200 bg-white text-base-600 hover:border-brand-200"
               }`}
             >
-              <input
-                type="radio"
-                name="accountType"
-                value="distributor"
-                checked={accountType === "distributor"}
-                onChange={(event) => setAccountType(event.target.value)}
-                className="mt-0.5 h-4 w-4"
-              />
+              <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${active ? "text-brand-600" : "text-base-400"}`} />
               <span>
-                <span className="block font-semibold">Share as a distributor</span>
-                <span className="block text-xs text-base-500">Referral links & commissions</span>
+                <span className="block font-semibold">{entry.label}</span>
+                <span className="block text-xs text-base-500">{entry.hint}</span>
               </span>
-            </label>
-            <label
-              className={`flex cursor-pointer items-start gap-2 rounded-xl border px-3 py-3 text-sm transition ${
-                accountType === "customer"
-                  ? "border-brand-300 bg-brand-50 text-brand-700"
-                  : "border-base-200 bg-white text-base-600 hover:border-brand-200"
-              }`}
-            >
-              <input
-                type="radio"
-                name="accountType"
-                value="customer"
-                checked={accountType === "customer"}
-                onChange={(event) => setAccountType(event.target.value)}
-                className="mt-0.5 h-4 w-4"
-              />
-              <span>
-                <span className="block font-semibold">Shop as a customer</span>
-                <span className="block text-xs text-base-500">Orders, refills & rewards</span>
-              </span>
-            </label>
+            </button>
+          );
+        })}
+      </div>
+
+      <form onSubmit={handleSubmit} noValidate className="space-y-4">
+        <Input
+          id="signup-name"
+          label="Full name"
+          value={form.name}
+          onChange={update("name")}
+          placeholder={isDistributor ? "Liam Carter" : "Alex Morgan"}
+          autoComplete="name"
+          required
+        />
+        <Input
+          id="signup-email"
+          label="Email address"
+          type="email"
+          value={form.email}
+          onChange={update("email")}
+          placeholder={isDistributor ? "liam@example.com" : "alex@example.com"}
+          autoComplete="email"
+          required
+        />
+        <Input
+          id="signup-password"
+          label="Password"
+          type="password"
+          value={form.password}
+          onChange={update("password")}
+          placeholder="At least 8 characters"
+          autoComplete="new-password"
+          hint="Minimum 8 characters. Stored only in this browser tab for the demo."
+          required
+        />
+
+        {isDistributor ? (
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Select id="signup-country" label="Country of residence" value={form.country} onChange={update("country")}>
+              {countries.map((country) => (
+                <option key={country} value={country}>
+                  {country}
+                </option>
+              ))}
+            </Select>
+            <Input
+              id="signup-sponsor"
+              label="Sponsor referral code (optional)"
+              value={form.sponsorCode}
+              onChange={update("sponsorCode")}
+              placeholder="JORDAN-WELLNESS"
+              hint="Try the demo partner code JORDAN-WELLNESS, or leave blank."
+            />
           </div>
-        </fieldset>
+        ) : null}
+
+        {isDistributor ? (
+          <ul className="space-y-2 rounded-2xl border border-base-200 bg-base-50 p-4 text-xs leading-relaxed text-base-600">
+            <li className="flex items-start gap-2">
+              <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" />
+              You&apos;ll get a unique distributor ID, personal referral link, and a pending
+              application status.
+            </li>
+            <li className="flex items-start gap-2">
+              <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" />
+              An administrator approves or rejects each registration. Once approved, sign in to
+              your full dashboard.
+            </li>
+            <li className="flex items-start gap-2">
+              <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" />
+              Commissions are paid only on eligible product sales — never for registering or
+              recruiting. No income is guaranteed.
+            </li>
+          </ul>
+        ) : null}
 
         <label className="flex items-start gap-2 text-sm text-base-600">
-          <input type="checkbox" className="mt-1 h-4 w-4 rounded border-base-300" required />
-          I understand this is a demo and agree to the Terms of Service and Privacy Policy.
+          <input
+            type="checkbox"
+            checked={agreed}
+            onChange={(event) => {
+              setAgreed(event.target.checked);
+              setError("");
+            }}
+            className={`mt-1 ${checkClass}`}
+          />
+          <span>
+            I understand this is a demonstration site and agree to the{" "}
+            <RouteLink to="/terms" className="font-semibold text-brand-600">
+              Terms &amp; Conditions
+            </RouteLink>{" "}
+            and{" "}
+            <RouteLink to="/privacy-policy" className="font-semibold text-brand-600">
+              Privacy Policy
+            </RouteLink>
+            .
+          </span>
         </label>
 
+        {error ? <Alert tone="error">{error}</Alert> : null}
+
         <Button type="submit" className="w-full">
-          Create demo account
+          {isDistributor ? "Submit distributor application" : "Create customer account"}
         </Button>
       </form>
 

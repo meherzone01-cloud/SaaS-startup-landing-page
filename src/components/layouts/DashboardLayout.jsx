@@ -1,102 +1,104 @@
 import { useState } from "react";
 import {
+  ArrowLeft,
+  BarChart3,
   BookOpenCheck,
+  FilePenLine,
   Gift,
   LayoutGrid,
   LogOut,
   Menu,
   Package,
+  Percent,
+  ReceiptText,
   Share2,
   ShieldCheck,
   ShoppingBag,
+  ShoppingCart,
+  UserCheck,
+  UserRound,
+  Users,
   Wallet,
   X
 } from "lucide-react";
 import { RouteLink, useRouter } from "../../router/Router.jsx";
 import Button from "../ui/Button.jsx";
 import Logo from "../ui/Logo.jsx";
+import Notice from "../ui/Notice.jsx";
+import { useDemoStore } from "../../state/DemoStore.jsx";
 
 const portalConfig = {
   customer: {
     title: "Customer Dashboard",
-    subtitle: "Welcome back, Maya",
-    name: "Maya Thompson",
-    initials: "MT",
-    role: "Solenne customer",
-    secondary: { label: "View orders", to: "/dashboard#orders", icon: Package },
+    roleLabel: "Solenne customer",
+    secondary: { label: "Order history", to: "/dashboard/orders", icon: Package },
     primary: { label: "Shop catalogue", to: "/products" },
     links: [
       { label: "Overview", to: "/dashboard", icon: LayoutGrid },
-      { label: "Orders & refills", to: "/dashboard#orders", icon: Package },
+      { label: "Order history", to: "/dashboard/orders", icon: Package },
+      { label: "Profile", to: "/dashboard/profile", icon: UserRound },
       { label: "Rewards", to: "/dashboard#rewards", icon: Gift },
-      { label: "Catalogue", to: "/products", icon: ShoppingBag }
+      { label: "Shop catalogue", to: "/products", icon: ShoppingBag },
+      { label: "Shopping cart", to: "/cart", icon: ShoppingCart }
     ]
   },
   distributor: {
     title: "Distributor Dashboard",
-    subtitle: "Welcome back, Jordan",
-    name: "Jordan Ellis",
-    initials: "JE",
-    role: "Silver distributor",
+    roleLabel: "Solenne distributor",
     secondary: { label: "Share referral", to: "/distributor/referrals", icon: Share2 },
     primary: { label: "Request withdrawal", to: "/distributor/withdrawals" },
     links: [
       { label: "Overview", to: "/distributor", icon: LayoutGrid },
-      { label: "Referral links & team", to: "/distributor/referrals", icon: Share2 },
-      { label: "Commission ledger", to: "/distributor/commissions", icon: BookOpenCheck },
+      { label: "My profile", to: "/distributor/profile", icon: UserRound },
+      { label: "My team", to: "/distributor/team", icon: Users },
+      { label: "Referral links", to: "/distributor/referrals", icon: Share2 },
+      { label: "Sales history", to: "/distributor/sales", icon: ReceiptText },
+      { label: "Commissions", to: "/distributor/commissions", icon: BookOpenCheck },
       { label: "Verification", to: "/distributor/verification", icon: ShieldCheck },
       { label: "Withdrawals", to: "/distributor/withdrawals", icon: Wallet }
     ]
   },
   admin: {
     title: "Admin Dashboard",
+    roleLabel: "Administrator",
     subtitle: "Operations console",
-    name: "Solenne Ops",
-    initials: "SO",
-    role: "Administrator",
-    secondary: { label: "Verification queue", to: "/admin/verification", icon: ShieldCheck },
-    primary: { label: "Withdrawal requests", to: "/admin/withdrawals" },
+    secondary: { label: "View storefront", to: "/", icon: ArrowLeft },
+    primary: { label: "Website content", to: "/admin/content" },
     links: [
       { label: "Overview", to: "/admin", icon: LayoutGrid },
-      { label: "Distributor verification", to: "/admin/verification", icon: ShieldCheck },
-      { label: "Withdrawal requests", to: "/admin/withdrawals", icon: Wallet }
+      { label: "Customers", to: "/admin/customers", icon: Users },
+      { label: "Distributors", to: "/admin/distributors", icon: UserCheck },
+      { label: "Products", to: "/admin/products", icon: Package },
+      { label: "Orders", to: "/admin/orders", icon: ShoppingBag },
+      { label: "Sales reports", to: "/admin/reports", icon: BarChart3 },
+      { label: "Commission reports", to: "/admin/commissions", icon: Percent },
+      { label: "Withdrawals", to: "/admin/withdrawals", icon: Wallet },
+      { label: "Verification", to: "/admin/verification", icon: ShieldCheck },
+      { label: "Website content", to: "/admin/content", icon: FilePenLine }
     ]
   }
 };
-
-const demoWorkspaces = [
-  { key: "customer", label: "Customer", to: "/dashboard" },
-  { key: "distributor", label: "Distributor", to: "/distributor" },
-  { key: "admin", label: "Admin", to: "/admin" }
-];
 
 const targetPath = (to) => to.split("#")[0] || "/";
 
 const SidebarContent = ({ portal, route, onNavigate }) => {
   const config = portalConfig[portal];
+  const { session, signOut } = useDemoStore();
 
   return (
-    <>
-      <RouteLink
-        to="/"
-        aria-label="Solenne home"
-        className="flex items-center gap-3"
-        onClick={onNavigate}
-      >
-        <Logo subtitle={config.role} />
+    <div className="flex min-h-full flex-col">
+      <RouteLink to="/" aria-label="Solenne home" className="flex items-center gap-3" onClick={onNavigate}>
+        <Logo subtitle={config.roleLabel} />
       </RouteLink>
       <RouteLink
         to="/"
-        className="mt-6 inline-flex text-sm font-semibold text-brand-600"
+        className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600"
         onClick={onNavigate}
       >
-        ← Back to landing
+        <ArrowLeft className="h-4 w-4" /> Back to website
       </RouteLink>
 
-      <nav
-        className="mt-8 space-y-2 text-sm text-base-600"
-        aria-label={`${config.title} navigation`}
-      >
+      <nav className="mt-7 space-y-1 text-sm text-base-600" aria-label={`${config.title} navigation`}>
         {config.links.map((link) => {
           const Icon = link.icon;
           const active = !link.to.includes("#") && route === targetPath(link.to);
@@ -117,56 +119,43 @@ const SidebarContent = ({ portal, route, onNavigate }) => {
         })}
       </nav>
 
-      <div className="mt-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-base-400">
-          Demo workspaces
-        </p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {demoWorkspaces.map((workspace) => {
-            const active = workspace.key === portal;
-            return (
-              <RouteLink
-                key={workspace.key}
-                to={workspace.to}
-                onClick={onNavigate}
-                aria-current={active ? "page" : undefined}
-                className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
-                  active
-                    ? "bg-brand-600 text-white"
-                    : "border border-base-200 text-base-600 hover:border-brand-300 hover:text-brand-700"
-                }`}
-              >
-                {workspace.label}
-              </RouteLink>
-            );
-          })}
-        </div>
-      </div>
-
       <div className="mt-auto pt-8">
+        <div className="mb-3 rounded-2xl border border-base-200 bg-base-50 p-3 text-xs text-base-500">
+          <p className="font-semibold text-base-700">{session?.name}</p>
+          <p className="mt-0.5 break-all">{session?.email}</p>
+        </div>
         <RouteLink
           to="/"
-          onClick={onNavigate}
-          className="flex items-center gap-2 text-sm font-semibold text-base-500 hover:text-base-900"
+          onClick={() => {
+            signOut();
+            if (onNavigate) onNavigate();
+          }}
+          className="flex items-center gap-2 text-sm font-semibold text-base-500 transition hover:text-base-900"
         >
           <LogOut className="h-4 w-4" />
           Sign out
         </RouteLink>
       </div>
-    </>
+    </div>
   );
 };
 
 const DashboardLayout = ({ portal = "customer", children }) => {
   const [open, setOpen] = useState(false);
   const { route } = useRouter();
+  const { session } = useDemoStore();
   const config = portalConfig[portal] || portalConfig.customer;
   const SecondaryIcon = config.secondary.icon;
+  const firstName = session?.name?.split(" ")[0];
+  const subtitle =
+    config.subtitle || (firstName ? `Welcome back, ${firstName}` : "Welcome back");
+  const showSharedSample =
+    portal === "distributor" && session?.id && session.id !== "PT-1042";
 
   return (
     <div className="min-h-screen bg-base-50 text-base-900">
       <div className="flex min-h-screen">
-        <aside className="hidden w-64 flex-col border-r border-base-200 bg-white px-6 py-8 lg:flex">
+        <aside className="sticky top-0 hidden h-screen w-64 shrink-0 overflow-y-auto border-r border-base-200 bg-white px-6 py-8 lg:flex">
           <SidebarContent portal={portal} route={route} />
         </aside>
 
@@ -174,10 +163,10 @@ const DashboardLayout = ({ portal = "customer", children }) => {
           <header className="border-b border-base-200 bg-white">
             <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-4">
               <div>
-                <p className="text-sm text-base-500">{config.subtitle}</p>
+                <p className="text-sm text-base-500">{subtitle}</p>
                 <h1 className="text-xl font-semibold text-base-900">{config.title}</h1>
               </div>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <Button
                   as={RouteLink}
                   to={config.secondary.to}
@@ -190,11 +179,11 @@ const DashboardLayout = ({ portal = "customer", children }) => {
                 <Button as={RouteLink} to={config.primary.to} className="h-10">
                   {config.primary.label}
                 </Button>
-                <div className="hidden items-center gap-2 rounded-full border border-base-200 bg-base-50 px-3 py-1 text-sm lg:flex">
+                <div className="hidden items-center gap-2 rounded-full border border-base-200 bg-base-50 px-3 py-1 text-sm xl:flex">
                   <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-500/20 text-xs font-semibold text-brand-700">
-                    {config.initials}
+                    {session?.initials}
                   </span>
-                  <span className="font-semibold text-base-700">{config.name}</span>
+                  <span className="font-semibold text-base-700">{session?.name}</span>
                 </div>
               </div>
             </div>
@@ -210,9 +199,9 @@ const DashboardLayout = ({ portal = "customer", children }) => {
               </button>
               <div className="flex items-center gap-2 rounded-full border border-base-200 bg-base-50 px-3 py-1 text-sm">
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-500/20 text-xs font-semibold text-brand-700">
-                  {config.initials}
+                  {session?.initials}
                 </span>
-                <span className="font-semibold text-base-700">{config.name}</span>
+                <span className="font-semibold text-base-700">{session?.name}</span>
               </div>
             </div>
           </header>
@@ -222,6 +211,7 @@ const DashboardLayout = ({ portal = "customer", children }) => {
               <div
                 className="absolute inset-0 bg-base-900/40"
                 onClick={() => setOpen(false)}
+                aria-hidden="true"
               />
               <div className="absolute left-0 top-0 flex h-full w-72 flex-col overflow-y-auto bg-white p-6 shadow-xl">
                 <div className="mb-4 flex justify-end">
@@ -243,7 +233,18 @@ const DashboardLayout = ({ portal = "customer", children }) => {
             </div>
           ) : null}
 
-          <main className="flex-1 px-6 py-8">{children}</main>
+          <main className="flex-1 px-4 py-6 sm:px-6 sm:py-8">
+            {showSharedSample ? (
+              <div className="mb-6">
+                <Notice title="Shared sample workspace">
+                  You are signed in as {session.name} ({session.id}). Team, ledger, verification,
+                  and withdrawal screens show the shared PT-1042 sample dataset so every
+                  distributor tool can be previewed in this demo.
+                </Notice>
+              </div>
+            ) : null}
+            {children}
+          </main>
         </div>
       </div>
     </div>

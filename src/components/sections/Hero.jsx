@@ -12,16 +12,12 @@ import Button from "../ui/Button.jsx";
 import Badge from "../ui/Badge.jsx";
 import FadeIn from "../ui/FadeIn.jsx";
 import { RouteLink } from "../../router/Router.jsx";
-
-const stats = [
-  { label: "Active distributors", value: "12.4k" },
-  { label: "Product volume (2026)", value: "$48M" },
-  { label: "Customer reorder rate", value: "82%" },
-  { label: "Countries served", value: "14" }
-];
+import { useDemoStore } from "../../state/DemoStore.jsx";
+import { companyStats } from "../../data/content.js";
 
 const Hero = () => {
   const prefersReducedMotion = useReducedMotion();
+  const { siteContent } = useDemoStore();
   const floatUp = prefersReducedMotion ? { y: 0 } : { y: [0, 12, 0] };
   const floatDown = prefersReducedMotion ? { y: 0 } : { y: [0, -10, 0] };
 
@@ -30,29 +26,33 @@ const Hero = () => {
       id="hero"
       className="relative overflow-hidden bg-gradient-to-b from-white via-base-50 to-base-100 pb-24 pt-24"
     >
-      <div className="absolute inset-0 bg-grid opacity-60" />
-      <div className="absolute -top-32 right-0 h-72 w-72 rounded-full bg-brand-200/60 blur-3xl animate-pulse-soft" />
-      <div className="absolute bottom-0 left-0 h-72 w-72 rounded-full bg-accent-200/60 blur-3xl animate-pulse-soft" />
+      <div className="absolute inset-0 bg-grid opacity-60" aria-hidden="true" />
+      <div
+        className="absolute -top-32 right-0 h-72 w-72 rounded-full bg-brand-200/60 blur-3xl animate-pulse-soft"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute bottom-0 left-0 h-72 w-72 rounded-full bg-accent-200/60 blur-3xl animate-pulse-soft"
+        aria-hidden="true"
+      />
       <Container className="relative">
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
           <div className="flex flex-col gap-8">
             <FadeIn>
               <Badge>
                 <Sparkles className="h-3 w-3" />
-                Product-first direct selling
+                {siteContent.heroEyebrow}
               </Badge>
             </FadeIn>
             <FadeIn delay={0.1}>
-              <h1 className="font-display text-4xl font-semibold leading-tight text-base-900 md:text-5xl lg:text-6xl">
-                Share botanical wellness people love.
-                <span className="text-gradient"> Grow income from real product sales.</span>
+              <h1 className="font-display text-4xl font-semibold leading-tight text-base-900 text-balance md:text-5xl lg:text-6xl">
+                {siteContent.heroTitle}{" "}
+                <span className="text-gradient">{siteContent.heroHighlight}</span>
               </h1>
             </FadeIn>
             <FadeIn delay={0.2}>
-              <p className="text-lg text-base-600 md:text-xl">
-                Solenne is a modern direct selling collective for premium skincare, nutrition,
-                and home rituals. Distributors share personal referral links, customers reorder
-                directly, and commissions are paid on product sales volume — never on recruitment.
+              <p className="text-lg leading-relaxed text-base-600 md:text-xl">
+                {siteContent.heroDescription}
               </p>
             </FadeIn>
             <FadeIn delay={0.3}>
@@ -113,7 +113,7 @@ const Hero = () => {
                   decoding="async"
                 />
                 <div className="mt-6 grid gap-4 md:grid-cols-2">
-                  {stats.map((item) => (
+                  {companyStats.map((item) => (
                     <div
                       key={item.label}
                       className="rounded-2xl border border-base-200 bg-white p-4 shadow-inner-soft"

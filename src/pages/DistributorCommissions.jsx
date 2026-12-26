@@ -1,14 +1,19 @@
 import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import Button from "../components/ui/Button.jsx";
 import Notice from "../components/ui/Notice.jsx";
 import Panel from "../components/ui/Panel.jsx";
+import PillGroup from "../components/ui/PillGroup.jsx";
 import StatCard from "../components/ui/StatCard.jsx";
 import StatusBadge from "../components/ui/StatusBadge.jsx";
-import { commissionLedger, commissionPlan } from "../data/portal.js";
 import { formatCurrency, formatDate, formatNumber } from "../lib/format.js";
+import { RouteLink } from "../router/Router.jsx";
+import { useDemoStore } from "../state/DemoStore.jsx";
 
-const filters = ["All", "Pending clearance", "Approved", "Paid"];
+const filters = ["All", "Pending clearance", "Approved", "Paid", "Void"];
 
 const DistributorCommissions = () => {
+  const { commissionLedger, commissionPlan, activePartner } = useDemoStore();
   const [filter, setFilter] = useState("All");
 
   const entries =
@@ -16,78 +21,62 @@ const DistributorCommissions = () => {
       ? commissionLedger
       : commissionLedger.filter((entry) => entry.status === filter);
 
-  const monthTotal = commissionLedger.reduce((sum, entry) => sum + entry.amount, 0);
-  const pendingClearance = commissionLedger
+  const liveEntries = commissionLedger.filter((entry) => entry.status !== "Void");
+  const total = liveEntries.reduce((sum, entry) => sum + entry.amount, 0);
+  const pendingClearance = liveEntries
     .filter((entry) => entry.status === "Pending clearance")
     .reduce((sum, entry) => sum + entry.amount, 0);
-  const paidEntries = commissionLedger.filter((entry) => entry.status === "Paid");
+  const paidEntries = liveEntries.filter((entry) => entry.status === "Paid");
   const paidTotal = paidEntries.reduce((sum, entry) => sum + entry.amount, 0);
-  const totalVolume = commissionLedger.reduce((sum, entry) => sum + entry.volume, 0);
+  const totalVolume = liveEntries.reduce((sum, entry) => sum + entry.volume, 0);
 
   return (
     <div className="space-y-8">
       <Notice title="Demo ledger">
-        Commission entries are mock data. Rates apply only to product sales volume — never to
-        recruitment, enrolment, or sign-up fees.
+        Commission entries are mock data. Rates apply only to eligible product sales volume — never
+        to recruitment, enrolment, or registration fees. New demo orders placed with your referral
+        code appear at the top of this ledger.
       </Notice>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
-          label="Ledger total (Dec 2026)"
-          value={formatCurrency(monthTotal)}
-          change="+9.1%"
+          label="Commission overview"
+          value={formatCurrency(total)}
+          change={`${liveEntries.length} live entries`}
         />
         <StatCard
           label="Pending clearance"
-          value={formatCurrency(pendingClearance)}
+          value={formatCurrency(Number(pendingClearance.toFixed(2)))}
           change="7-day window"
           changeClassName="text-highlight-600"
         />
         <StatCard
-          label="Paid out"
-          value={formatCurrency(paidTotal)}
+          label="Paid out (demo)"
+          value={formatCurrency(Number(paidTotal.toFixed(2)))}
           change={`${paidEntries.length} entries`}
         />
         <StatCard
           label="Volume in ledger"
           value={`${formatNumber(totalVolume)} PV`}
-          change={`${commissionLedger.length} orders`}
+          change={`${activePartner.id} · sample`}
         />
       </div>
 
       <Panel
-        title="Unilevel sales commission ledger"
+        title="Commission overview & history"
         description="Every line item is tied to a customer product order"
+        action={
+          <Button as={RouteLink} to="/distributor/sales" variant="secondary" size="sm">
+            Sales history <ArrowUpRight className="h-4 w-4" />
+          </Button>
+        }
       >
-        <div
-          className="flex flex-wrap items-center gap-2"
-          role="group"
-          aria-label="Filter ledger by status"
-        >
-          {filters.map((item) => {
-            const active = item === filter;
-            return (
-              <button
-                key={item}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setFilter(item)}
-                className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${
-                  active
-                    ? "border-brand-600 bg-brand-600 text-white"
-                    : "border-base-200 bg-white text-base-600 hover:border-brand-300 hover:text-brand-700"
-                }`}
-              >
-                {item}
-              </button>
-            );
-          })}
-        </div>
+        <PillGroup options={filters} value={filter} onChange={setFilter} label="Filter ledger by status" />
 
         <div className="mt-5 grid gap-2 rounded-2xl border border-base-200 bg-base-50 p-4 text-xs font-semibold sm:grid-cols-3 lg:grid-cols-6">
           {commissionPlan.map((item) => (
             <div
-              key={item.label}
+              key={item.key}
               className="flex items-center justify-between gap-2 rounded-xl bg-white px-3 py-2"
             >
               <span className="text-base-500">{item.label}</span>
@@ -95,35 +84,23 @@ const DistributorCommissions = () => {
             </div>
           ))}
         </div>
+        <p className="mt-3 text-xs leading-relaxed text-base-500">
+          Rates shown are configurable demo values and may change until the official compensation
+          plan is approved. Historic ledger entries keep the rate label applied at the time.
+        </p>
 
-        <div className="mt-5 overflow-x-auto rounded-2xl border border-base-200">
-          <table className="w-full min-w-[960px] text-left text-sm">
+        <div className="relative mt-5 overflow-x-auto rounded-2xl border border-base-200">
+          <table className="w-full min-w-[980px] text-left text-sm">
             <thead className="bg-base-50">
               <tr className="text-xs uppercase tracking-[0.15em] text-base-500">
-                <th scope="col" className="px-4 py-3 font-semibold">
-                  Date
-                </th>
-                <th scope="col" className="px-4 py-3 font-semibold">
-                  Order
-                </th>
-                <th scope="col" className="px-4 py-3 font-semibold">
-                  Source
-                </th>
-                <th scope="col" className="px-4 py-3 font-semibold">
-                  Level
-                </th>
-                <th scope="col" className="px-4 py-3 text-right font-semibold">
-                  Volume
-                </th>
-                <th scope="col" className="px-4 py-3 text-right font-semibold">
-                  Rate
-                </th>
-                <th scope="col" className="px-4 py-3 text-right font-semibold">
-                  Commission
-                </th>
-                <th scope="col" className="px-4 py-3 font-semibold">
-                  Status
-                </th>
+                <th scope="col" className="px-4 py-3 font-semibold">Date</th>
+                <th scope="col" className="px-4 py-3 font-semibold">Order</th>
+                <th scope="col" className="px-4 py-3 font-semibold">Source</th>
+                <th scope="col" className="px-4 py-3 font-semibold">Level</th>
+                <th scope="col" className="px-4 py-3 text-right font-semibold">Volume</th>
+                <th scope="col" className="px-4 py-3 text-right font-semibold">Rate</th>
+                <th scope="col" className="px-4 py-3 text-right font-semibold">Commission</th>
+                <th scope="col" className="px-4 py-3 font-semibold">Status</th>
               </tr>
             </thead>
             <tbody>
@@ -171,8 +148,8 @@ const DistributorCommissions = () => {
         </div>
 
         <p className="mt-4 text-sm text-base-500">
-          Pending entries clear after the 7-day customer guarantee window. All figures shown are
-          mock data.
+          Pending entries clear after the 7-day customer guarantee window. Entries tied to a
+          cancelled order are marked Void. All figures shown are mock data.
         </p>
       </Panel>
     </div>

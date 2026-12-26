@@ -7,7 +7,7 @@ import Button from "../ui/Button.jsx";
 import { RouteLink } from "../../router/Router.jsx";
 
 const Pricing = () => (
-  <section id="starter-kits" className="bg-base-50 py-20">
+  <section id="starter-kits" className="bg-white py-20">
     <Container>
       <div className="flex flex-col gap-12">
         <SectionHeading

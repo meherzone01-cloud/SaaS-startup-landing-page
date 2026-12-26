@@ -133,7 +133,7 @@ const AdminWithdrawals = () => {
           })}
         </div>
 
-        <div className="mt-5 overflow-x-auto rounded-2xl border border-base-200">
+        <div className="relative mt-5 overflow-x-auto rounded-2xl border border-base-200">
           <table className="w-full min-w-[920px] text-left text-sm">
             <thead className="bg-base-50">
               <tr className="text-xs uppercase tracking-[0.15em] text-base-500">

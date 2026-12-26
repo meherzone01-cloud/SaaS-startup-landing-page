@@ -5,6 +5,8 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   server: {
-    allowedHosts: ['sb-pqy0109p9963.vercel.run'],
+    // Sandbox preview hostnames change per session, so allow the whole
+    // v0 preview domain instead of pinning a single host.
+    allowedHosts: ['.vercel.run', '.v0.build'],
   },
 })

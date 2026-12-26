@@ -1,4 +1,4 @@
-﻿import { features } from "../../data/content.js";
+import { features } from "../../data/content.js";
 import Container from "../ui/Container.jsx";
 import FadeIn from "../ui/FadeIn.jsx";
 import SectionHeading from "../ui/SectionHeading.jsx";
@@ -8,9 +8,9 @@ const Features = () => (
     <Container>
       <div className="flex flex-col gap-12">
         <SectionHeading
-          eyebrow="Features"
-          title="Designed for high-performing SaaS teams"
-          description="Everything you need to align teams, automate workflows, and scale faster."
+          eyebrow="Why Solenne"
+          title="A direct selling model built on product sales"
+          description="Premium formulations and a transparent unilevel plan — with no recruitment-based commissions, ever."
         />
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {features.map((feature, index) => {

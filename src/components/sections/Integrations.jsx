@@ -1,19 +1,19 @@
-﻿import { integrations } from "../../data/content.js";
+import { platformHighlights } from "../../data/content.js";
 import Container from "../ui/Container.jsx";
 import FadeIn from "../ui/FadeIn.jsx";
 import SectionHeading from "../ui/SectionHeading.jsx";
 
 const Integrations = () => (
-  <section id="integrations" className="py-20">
+  <section id="platform" className="py-20">
     <Container>
       <div className="flex flex-col gap-12">
         <SectionHeading
-          eyebrow="Integrations"
-          title="Connect your entire product stack"
-          description="Plug Flowforge into the tools your team already trusts."
+          eyebrow="Partner platform"
+          title="Everything you need to share with confidence"
+          description="Referral links, team view, commission ledger, and verification live in one calm workspace."
         />
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {integrations.map((item, index) => {
+          {platformHighlights.map((item, index) => {
             const Icon = item.icon;
             return (
               <FadeIn key={item.title} delay={index * 0.05}>

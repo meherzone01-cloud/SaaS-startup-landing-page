@@ -1,8 +1,8 @@
-﻿import {
+import {
   ArrowRight,
   CheckCircle2,
-  PlayCircle,
   ShieldCheck,
+  ShoppingBag,
   Sparkles,
   Zap
 } from "lucide-react";
@@ -14,10 +14,10 @@ import FadeIn from "../ui/FadeIn.jsx";
 import { RouteLink } from "../../router/Router.jsx";
 
 const stats = [
-  { label: "Automation uptime", value: "99.98%" },
-  { label: "Workflows launched", value: "4,280" },
-  { label: "Hours saved weekly", value: "120+" },
-  { label: "Pipeline coverage", value: "38 apps" }
+  { label: "Active distributors", value: "12.4k" },
+  { label: "Product volume (2026)", value: "$48M" },
+  { label: "Customer reorder rate", value: "82%" },
+  { label: "Countries served", value: "14" }
 ];
 
 const Hero = () => {
@@ -39,29 +39,30 @@ const Hero = () => {
             <FadeIn>
               <Badge>
                 <Sparkles className="h-3 w-3" />
-                Premium SaaS Template
+                Product-first direct selling
               </Badge>
             </FadeIn>
             <FadeIn delay={0.1}>
               <h1 className="font-display text-4xl font-semibold leading-tight text-base-900 md:text-5xl lg:text-6xl">
-                Build smarter workflows with our powerful SaaS platform.
-                <span className="text-gradient"> Launch in days, not months.</span>
+                Share botanical wellness people love.
+                <span className="text-gradient"> Grow income from real product sales.</span>
               </h1>
             </FadeIn>
             <FadeIn delay={0.2}>
               <p className="text-lg text-base-600 md:text-xl">
-                Flowforge unifies analytics, automation, and collaboration into a single
-                workspace. Designed for modern product teams scaling fast.
+                Solenne is a modern direct selling collective for premium skincare, nutrition,
+                and home rituals. Distributors share personal referral links, customers reorder
+                directly, and commissions are paid on product sales volume — never on recruitment.
               </p>
             </FadeIn>
             <FadeIn delay={0.3}>
               <div className="flex flex-wrap items-center gap-4">
                 <Button as={RouteLink} to="/signup" size="lg">
-                  Start free trial <ArrowRight className="h-4 w-4" />
+                  Become a distributor <ArrowRight className="h-4 w-4" />
                 </Button>
-                <Button as="a" href="#showcase" variant="secondary" size="lg">
-                  <PlayCircle className="h-5 w-5" />
-                  Watch demo
+                <Button as={RouteLink} to="/products" variant="secondary" size="lg">
+                  <ShoppingBag className="h-5 w-5" />
+                  Browse catalogue
                 </Button>
               </div>
             </FadeIn>
@@ -69,15 +70,15 @@ const Hero = () => {
               <div className="flex flex-wrap items-center gap-6 text-sm text-base-500">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 text-accent-500" />
-                  14-day free trial
+                  No recruitment commissions
                 </div>
                 <div className="flex items-center gap-2">
                   <Zap className="h-4 w-4 text-brand-500" />
-                  No credit card required
+                  30-day happiness guarantee
                 </div>
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="h-4 w-4 text-highlight-500" />
-                  SOC 2 compliant
+                  Verified distributor payouts
                 </div>
               </div>
             </FadeIn>
@@ -86,28 +87,28 @@ const Hero = () => {
           <FadeIn delay={0.2}>
             <div className="relative">
               <motion.div
-                className="absolute -left-6 top-10 hidden w-40 rounded-2xl bg-white/90 p-4 shadow-soft md:block"
+                className="absolute -left-6 top-10 z-10 hidden w-40 rounded-2xl bg-white/90 p-4 shadow-soft md:block"
                 animate={floatUp}
                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
               >
-                <p className="text-xs uppercase tracking-[0.2em] text-base-500">Live signal</p>
-                <p className="mt-2 text-lg font-semibold text-base-900">98% automation success</p>
-                <p className="text-xs text-base-500">Updated 2m ago</p>
+                <p className="text-xs uppercase tracking-[0.2em] text-base-500">Product-first</p>
+                <p className="mt-2 text-lg font-semibold text-base-900">Sales volume</p>
+                <p className="text-xs text-base-500">No recruitment bonuses</p>
               </motion.div>
               <motion.div
-                className="absolute -bottom-8 right-10 hidden w-36 rounded-2xl bg-white/90 p-4 shadow-soft md:block"
+                className="absolute -bottom-16 right-6 z-10 hidden w-36 rounded-2xl bg-white/90 p-4 shadow-soft md:block"
                 animate={floatDown}
                 transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
               >
-                <p className="text-xs uppercase tracking-[0.2em] text-base-500">Weekly saves</p>
-                <p className="mt-2 text-lg font-semibold text-base-900">$42k</p>
-                <p className="text-xs text-base-500">Across 6 teams</p>
+                <p className="text-xs uppercase tracking-[0.2em] text-base-500">Community</p>
+                <p className="mt-2 text-lg font-semibold text-base-900">12.4k partners</p>
+                <p className="text-xs text-base-500">Across 14 countries</p>
               </motion.div>
               <div className="surface-card relative rounded-3xl p-6 shadow-soft">
                 <img
-                  src="/images/hero-dashboard.svg"
-                  alt="Product dashboard preview"
-                  className="w-full rounded-2xl border border-base-200"
+                  src="/images/hero-collection.png"
+                  alt="Solenne botanical wellness collection arranged on an ivory surface"
+                  className="aspect-[4/3] w-full rounded-2xl border border-base-200 object-cover"
                   loading="eager"
                   decoding="async"
                 />

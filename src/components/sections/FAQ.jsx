@@ -1,4 +1,4 @@
-﻿import { ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { faqs } from "../../data/content.js";
 import Container from "../ui/Container.jsx";
 import FadeIn from "../ui/FadeIn.jsx";
@@ -11,8 +11,8 @@ const FAQ = () => (
         <SectionHeading
           align="left"
           eyebrow="FAQ"
-          title="Answers for your most common questions"
-          description="Everything you need to know before you launch with Flowforge."
+          title="Questions about products and payouts"
+          description="Clear answers on how the compensation plan works and how distributor verification protects everyone."
         />
         <div className="flex flex-col gap-4">
           {faqs.map((faq, index) => (
@@ -23,7 +23,7 @@ const FAQ = () => (
               >
                 <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-base-900">
                   {faq.question}
-                  <ChevronDown className="h-4 w-4 text-brand-500 transition group-open:rotate-180" />
+                  <ChevronDown className="h-4 w-4 shrink-0 text-brand-500 transition group-open:rotate-180" />
                 </summary>
                 <p className="mt-4 text-sm text-base-600">{faq.answer}</p>
               </details>

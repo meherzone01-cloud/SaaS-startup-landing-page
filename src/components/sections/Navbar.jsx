@@ -1,7 +1,8 @@
-﻿import { useState } from "react";
-import { Menu, Sparkles, X } from "lucide-react";
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
 import Container from "../ui/Container.jsx";
 import Button from "../ui/Button.jsx";
+import Logo from "../ui/Logo.jsx";
 import { navLinks } from "../../data/content.js";
 import { RouteLink } from "../../router/Router.jsx";
 
@@ -11,28 +12,25 @@ const Navbar = () => {
   return (
     <header className="sticky top-0 z-50 border-b border-base-200/70 bg-white/80 backdrop-blur">
       <Container className="flex h-20 items-center justify-between">
-        <a href="#top" className="flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-600 text-white shadow-soft">
-            <Sparkles className="h-5 w-5" />
-          </span>
-          <div className="leading-tight">
-            <p className="font-display text-lg font-semibold text-base-900">Flowforge</p>
-            <p className="text-xs text-base-500">SaaS Platform</p>
-          </div>
-        </a>
+        <RouteLink to="/" aria-label="Solenne home" className="flex items-center gap-3">
+          <Logo />
+        </RouteLink>
 
-        <nav className="hidden items-center gap-7 text-sm font-medium text-base-600 lg:flex">
+        <nav
+          className="hidden items-center gap-7 text-sm font-medium text-base-600 lg:flex"
+          aria-label="Main navigation"
+        >
           {navLinks.map((link) => {
             const Icon = link.icon;
             return (
-              <a
-                key={link.href}
-                href={link.href}
+              <RouteLink
+                key={link.to}
+                to={link.to}
                 className="group flex items-center gap-2 transition hover:text-base-900"
               >
                 <Icon className="h-4 w-4 text-brand-500 transition group-hover:text-brand-600" />
                 {link.label}
-              </a>
+              </RouteLink>
             );
           })}
         </nav>
@@ -42,13 +40,14 @@ const Navbar = () => {
             Sign in
           </Button>
           <Button as={RouteLink} to="/signup">
-            Get started
+            Join Solenne
           </Button>
         </div>
 
         <button
           className="rounded-full border border-base-200 p-2 text-base-700 lg:hidden"
           aria-label="Toggle menu"
+          aria-expanded={open}
           onClick={() => setOpen((prev) => !prev)}
           type="button"
         >
@@ -62,23 +61,23 @@ const Navbar = () => {
             {navLinks.map((link) => {
               const Icon = link.icon;
               return (
-                <a
-                  key={link.href}
-                  href={link.href}
+                <RouteLink
+                  key={link.to}
+                  to={link.to}
                   className="flex items-center gap-2 transition hover:text-base-900"
                   onClick={() => setOpen(false)}
                 >
                   <Icon className="h-4 w-4 text-brand-500" />
                   {link.label}
-                </a>
+                </RouteLink>
               );
             })}
             <div className="flex flex-col gap-3">
-              <Button as={RouteLink} to="/signin" variant="ghost">
+              <Button as={RouteLink} to="/signin" variant="ghost" onClick={() => setOpen(false)}>
                 Sign in
               </Button>
-              <Button as={RouteLink} to="/signup">
-                Get started
+              <Button as={RouteLink} to="/signup" onClick={() => setOpen(false)}>
+                Join Solenne
               </Button>
             </div>
           </Container>

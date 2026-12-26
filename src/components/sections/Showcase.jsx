@@ -1,19 +1,19 @@
-﻿import { showcase } from "../../data/content.js";
+import { collections } from "../../data/content.js";
 import Container from "../ui/Container.jsx";
 import FadeIn from "../ui/FadeIn.jsx";
 import SectionHeading from "../ui/SectionHeading.jsx";
 
 const Showcase = () => (
-  <section id="showcase" className="bg-gradient-to-b from-white via-base-50 to-white py-20">
+  <section id="collections" className="bg-gradient-to-b from-white via-base-50 to-white py-20">
     <Container>
       <div className="flex flex-col gap-12">
         <SectionHeading
-          eyebrow="Product"
-          title="A visual command center for every team"
-          description="Showcase your product experience with bold visuals and clear outcomes."
+          eyebrow="Collections"
+          title="Three ranges, one considered ritual"
+          description="Botanical skincare, daily nutrition, and home aroma — each product designed for repeat customers."
         />
         <div className="grid gap-8 lg:grid-cols-3">
-          {showcase.map((item, index) => (
+          {collections.map((item, index) => (
             <FadeIn key={item.title} delay={index * 0.1}>
               <div className="flex h-full flex-col gap-5 rounded-2xl border border-base-200 bg-white p-6 shadow-soft">
                 <img

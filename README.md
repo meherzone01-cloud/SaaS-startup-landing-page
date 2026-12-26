@@ -1,65 +1,89 @@
-﻿# SaaS Startup Landing Page
+# Solenne — Wellness Collective (Direct Selling Demo)
 
-A premium, conversion‑focused SaaS landing page template with auth screens and a responsive dashboard. Built with React + Vite + Tailwind CSS. Includes local‑only routing (no backend).
+A premium network marketing / direct selling company website customised from a React + Vite + Tailwind template. The original template's design system, layout, typography, animations, spacing, components, and responsive behaviour are preserved while branding, content, navigation, imagery, and dashboards are tailored to **Solenne**, a botanical wellness collective.
 
 ## Highlights
-- High‑end SaaS marketing UI inspired by Stripe/Vercel/Linear aesthetics
-- Full landing page sections: hero, trusted logos, integrations, features, showcase, how it works, pricing, testimonials, FAQ, CTA, footer
-- Auth screens: Sign In / Sign Up (template only)
-- Dashboard UI: responsive layout with sidebar, stats, and activity (template only)
-- Componentized architecture for fast customization
-- SEO meta tags + Open Graph + Twitter cards
-- Custom icons + Framer Motion animations
-- Local‑only routing with a lightweight router (no backend required)
 
-## Demo Link 
-- https://saa-s-startup-landing-page.vercel.app/
+- Company homepage: hero, clean standards, partner platform, why Solenne, collections, how it works, starter kits, stories, FAQ, CTA, footer
+- Product catalogue with category filters, search, demo bag, and demo checkout
+- Customer dashboard: orders, next refill toggle, rewards
+- Distributor dashboard: overview, referral links and team overview, unilevel sales commission ledger, distributor verification, demo withdrawal requests
+- Admin dashboard: operations overview, distributor verification queue, demo withdrawal requests
+- Interactive demo flows across portals: admin approval of verification unlocks distributor withdrawals; new withdrawal requests appear in the admin queue and can be approved, rejected, or marked paid (demo)
+- Product-first compensation messaging: commissions are tied to product sales volume only — no recruitment-based commissions
+- Local-only lightweight router with hash anchor support, Framer Motion reveals, SEO metadata, responsive mobile-first layouts
 
 ## Routes
-- `/` Home (landing page)
-- `/signin` Sign in (template only)
-- `/signup` Sign up (template only)
-- `/dashboard` Demo dashboard (template only)
-- `404` Not found
 
-## Tech Stack
-- React (Vite)
-- Tailwind CSS
+| Route | Description |
+| --- | --- |
+| `/` | Company homepage |
+| `/products` | Product catalogue with filters, search, and demo bag |
+| `/signin` | Demo sign-in with workspace shortcuts |
+| `/signup` | Demo sign-up (customer or distributor) |
+| `/dashboard` | Customer dashboard |
+| `/distributor` | Distributor overview (volume, referral link, verification status) |
+| `/distributor/referrals` | Referral links and unilevel team overview |
+| `/distributor/commissions` | Unilevel sales commission ledger |
+| `/distributor/verification` | Distributor verification status and packet form |
+| `/distributor/withdrawals` | Demo withdrawal requests |
+| `/admin` | Admin dashboard overview |
+| `/admin/verification` | Distributor verification queue |
+| `/admin/withdrawals` | Demo withdrawal requests queue |
+| any other path | Not found |
+
+## Mock data and demo behaviour
+
+Everything in this project is front-end mock data. No authentication provider, payment processor, email service, or payout rail is connected.
+
+- `src/data/content.js` — homepage copy, navigation, starter kits, FAQs, reviews
+- `src/data/catalog.js` — product catalogue (prices in USD, Product Volume in PV)
+- `src/data/portal.js` — customer, distributor, and admin mock data
+- `src/state/DemoStore.jsx` — session-only state for verification approvals and withdrawal requests (resets on page reload)
+
+Suggested demo flow:
+
+1. Open `/distributor/withdrawals` — requests are locked while verification is "In review".
+2. Open `/admin/verification` and approve **Jordan Ellis**. This unlocks withdrawal requests for the distributor in the same browser session.
+3. Return to `/distributor/withdrawals`, submit a demo request (minimum $50, capped at the available balance). The balance decreases.
+4. Open `/admin/withdrawals` to approve, reject, or mark the request as paid (demo). Rejecting a distributor request returns the amount to the demo balance.
+
+No commission is generated for enrolling a distributor. Every ledger line item references a customer product order and its Product Volume.
+
+## Tech stack
+
+- React 18 + Vite 5
+- Tailwind CSS 3 (design tokens in `tailwind.config.cjs`)
 - Framer Motion
 - Lucide Icons + React Icons
 
-## Local‑Only / No Backend
-This project is a **front‑end template**. There is **no backend** or real authentication. The sign‑in/sign‑up forms accept dummy data and redirect to a demo dashboard for presentation purposes.
+## Getting started
 
-## Getting Started
-1. Install dependencies
-   - `npm install`
-2. Run the dev server
-   - `npm run dev`
-3. Build for production
-   - `npm run build`
+```bash
+npm install
+npm run dev      # start the Vite dev server
+npm run build    # production build
+npm run preview  # preview the production build
+```
 
-## Folder Structure
-- `src/components/sections` – Landing page sections
-- `src/components/layouts` – Layout shells (site, auth, dashboard)
-- `src/components/ui` – Reusable UI components
-- `src/pages` – App pages (Home, Sign In/Up, Dashboard, 404)
-- `src/router` – Lightweight local router
-- `src/data` – Content data for sections
-- `public` – Static assets, favicon set, OG image
+## Project structure
 
-## Customization
-- Edit copy and data in `src/data/content.js`.
-- Swap section order in `src/pages/Home.jsx`.
-- Update colors and typography in `tailwind.config.cjs`.
-- Update global styles in `src/index.css`.
+- `src/components/sections` — homepage sections (navbar, hero, trust, platform, features, collections, how it works, starter kits, stories, FAQ, CTA, footer)
+- `src/components/layouts` — site, auth, and portal dashboard layouts
+- `src/components/ui` — shared UI primitives (Button, Badge, Panel, StatCard, StatusBadge, CopyField, Logo, FadeIn, …)
+- `src/pages` — homepage, catalogue, auth, customer, distributor, and admin pages
+- `src/router` — lightweight history router with anchor scrolling
+- `src/data` — content, catalogue, and portal mock data
+- `src/state` — demo store for mock cross-portal flows
+- `src/lib` — currency, number, and date formatters
+- `public/images` — generated brand photography and product images
+- `public/images/products` — individual product images
 
-## Assets
-- Dashboard/analytics mockups are SVGs in `public/images/`.
-- Avatars are SVG placeholders in `public/avatars/`.
-- Social image: `public/images/og-image.png`.
+## Branding notes
 
-## Notes
-- This is a **template**. Replace dummy links, emails, and phone numbers with real content.
-- If you want real routing, replace the custom router with `react-router-dom`.
-- This is ready to be sold as a digital product.
+- Brand: **Solenne Wellness Collective**
+- Logo: inline sun mark in `src/components/ui/Logo.jsx`, favicon in `public/favicon.svg`, app icon in `public/icon-1024.png`
+- Palette: reused the template's blue (`brand`), teal (`accent`), amber (`highlight`), and slate (`base`) tokens
+- Fonts: Manrope (body) and Sora (display)
+
+This is a demonstration project. Replace placeholder contact details (`hello@solenne.example`, 555 phone number) and connect a real backend before production use.

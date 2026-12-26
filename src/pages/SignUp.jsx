@@ -1,28 +1,30 @@
-﻿import { Lock, Mail, User } from "lucide-react";
+import { useState } from "react";
+import { Lock, Mail, User } from "lucide-react";
 import Button from "../components/ui/Button.jsx";
 import Notice from "../components/ui/Notice.jsx";
 import { RouteLink, useRouter } from "../router/Router.jsx";
 
 const SignUp = () => {
   const { navigate } = useRouter();
+  const [accountType, setAccountType] = useState("distributor");
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    navigate("/dashboard");
+    navigate(accountType === "customer" ? "/dashboard" : "/distributor");
   };
 
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="font-display text-3xl font-semibold text-base-900">Create account</h2>
+        <h2 className="font-display text-3xl font-semibold text-base-900">Join Solenne</h2>
         <p className="mt-2 text-sm text-base-600">
-          Build your workspace in seconds with dummy local data.
+          Create a demo account as a customer or a distributor — no real onboarding required.
         </p>
       </div>
 
-      <Notice title="Template only">
-        This is a front-end template with no backend connection. Use dummy details to
-        preview the dashboard.
+      <Notice title="Demo sign-up">
+        This is a front-end demo with no backend connection. Use dummy details to preview a
+        dashboard.
       </Notice>
 
       <form onSubmit={handleSubmit} className="space-y-4">
@@ -32,7 +34,7 @@ const SignUp = () => {
             <User className="h-4 w-4 text-base-400" />
             <input
               type="text"
-              placeholder="Alex Johnson"
+              placeholder="Jordan Ellis"
               className="w-full border-0 bg-transparent text-sm text-base-900 outline-none"
               required
             />
@@ -44,7 +46,7 @@ const SignUp = () => {
             <Mail className="h-4 w-4 text-base-400" />
             <input
               type="email"
-              placeholder="alex@company.com"
+              placeholder="jordan@example.com"
               className="w-full border-0 bg-transparent text-sm text-base-900 outline-none"
               required
             />
@@ -62,14 +64,59 @@ const SignUp = () => {
             />
           </div>
         </label>
+        <fieldset>
+          <legend className="text-sm font-medium text-base-700">I want to</legend>
+          <div className="mt-2 grid gap-3 sm:grid-cols-2">
+            <label
+              className={`flex cursor-pointer items-start gap-2 rounded-xl border px-3 py-3 text-sm transition ${
+                accountType === "distributor"
+                  ? "border-brand-300 bg-brand-50 text-brand-700"
+                  : "border-base-200 bg-white text-base-600 hover:border-brand-200"
+              }`}
+            >
+              <input
+                type="radio"
+                name="accountType"
+                value="distributor"
+                checked={accountType === "distributor"}
+                onChange={(event) => setAccountType(event.target.value)}
+                className="mt-0.5 h-4 w-4"
+              />
+              <span>
+                <span className="block font-semibold">Share as a distributor</span>
+                <span className="block text-xs text-base-500">Referral links & commissions</span>
+              </span>
+            </label>
+            <label
+              className={`flex cursor-pointer items-start gap-2 rounded-xl border px-3 py-3 text-sm transition ${
+                accountType === "customer"
+                  ? "border-brand-300 bg-brand-50 text-brand-700"
+                  : "border-base-200 bg-white text-base-600 hover:border-brand-200"
+              }`}
+            >
+              <input
+                type="radio"
+                name="accountType"
+                value="customer"
+                checked={accountType === "customer"}
+                onChange={(event) => setAccountType(event.target.value)}
+                className="mt-0.5 h-4 w-4"
+              />
+              <span>
+                <span className="block font-semibold">Shop as a customer</span>
+                <span className="block text-xs text-base-500">Orders, refills & rewards</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
 
         <label className="flex items-start gap-2 text-sm text-base-600">
           <input type="checkbox" className="mt-1 h-4 w-4 rounded border-base-300" required />
-          I agree to the Terms of Service and Privacy Policy (template only).
+          I understand this is a demo and agree to the Terms of Service and Privacy Policy.
         </label>
 
         <Button type="submit" className="w-full">
-          Create account
+          Create demo account
         </Button>
       </form>
 

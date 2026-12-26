@@ -1,4 +1,4 @@
-﻿import { Star } from "lucide-react";
+import { Star } from "lucide-react";
 import { testimonials } from "../../data/content.js";
 import Container from "../ui/Container.jsx";
 import FadeIn from "../ui/FadeIn.jsx";
@@ -9,9 +9,9 @@ const Testimonials = () => (
     <Container>
       <div className="flex flex-col gap-12">
         <SectionHeading
-          eyebrow="Testimonials"
-          title="Teams that ship faster with Flowforge"
-          description="Real stories from product leaders who transformed their operations."
+          eyebrow="Stories"
+          title="Real routines, real community"
+          description="Hear from customers and distributors who share Solenne every day."
         />
         <div className="grid gap-6 lg:grid-cols-3">
           {testimonials.map((testimonial, index) => (

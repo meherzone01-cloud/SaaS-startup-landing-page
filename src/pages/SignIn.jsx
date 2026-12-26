@@ -1,7 +1,13 @@
-﻿import { Lock, Mail } from "lucide-react";
+import { ArrowUpRight, Lock, Mail } from "lucide-react";
 import Button from "../components/ui/Button.jsx";
 import Notice from "../components/ui/Notice.jsx";
 import { RouteLink, useRouter } from "../router/Router.jsx";
+
+const demoWorkspaces = [
+  { label: "Customer dashboard", to: "/dashboard", hint: "Orders, refills, rewards" },
+  { label: "Distributor dashboard", to: "/distributor", hint: "Referrals, team, commissions" },
+  { label: "Admin dashboard", to: "/admin", hint: "Verification and withdrawals" }
+];
 
 const SignIn = () => {
   const { navigate } = useRouter();
@@ -16,13 +22,12 @@ const SignIn = () => {
       <div>
         <h2 className="font-display text-3xl font-semibold text-base-900">Sign in</h2>
         <p className="mt-2 text-sm text-base-600">
-          Use any email and password. This is a local-only template.
+          Use any email and password to preview the demo workspace.
         </p>
       </div>
 
-      <Notice title="Template only">
-        No backend or authentication provider is connected. Submitting will route to
-        a demo dashboard.
+      <Notice title="Demo sign-in">
+        No authentication provider is connected. Submitting opens the customer dashboard.
       </Notice>
 
       <form onSubmit={handleSubmit} className="space-y-4">
@@ -32,7 +37,7 @@ const SignIn = () => {
             <Mail className="h-4 w-4 text-base-400" />
             <input
               type="email"
-              placeholder="you@company.com"
+              placeholder="maya@example.com"
               className="w-full border-0 bg-transparent text-sm text-base-900 outline-none"
               required
             />
@@ -60,16 +65,38 @@ const SignIn = () => {
         </div>
 
         <Button type="submit" className="w-full">
-          Sign in
+          Sign in to demo
         </Button>
       </form>
 
       <p className="text-sm text-base-600">
-        New here?{" "}
+        New to Solenne?{" "}
         <RouteLink to="/signup" className="font-semibold text-brand-600">
-          Create an account
+          Become a distributor
         </RouteLink>
       </p>
+
+      <div className="rounded-2xl border border-base-200 bg-white p-5 shadow-soft">
+        <p className="text-sm font-semibold text-base-900">Explore the demo workspaces</p>
+        <p className="mt-1 text-xs text-base-500">
+          Jump straight into each role — all data is mock.
+        </p>
+        <div className="mt-4 flex flex-col gap-2 text-sm">
+          {demoWorkspaces.map((item) => (
+            <RouteLink
+              key={item.to}
+              to={item.to}
+              className="flex items-center justify-between gap-3 rounded-xl border border-base-200 px-3 py-2 text-base-700 transition hover:border-brand-200 hover:bg-brand-50"
+            >
+              <span>
+                <span className="block font-semibold text-base-900">{item.label}</span>
+                <span className="block text-xs text-base-500">{item.hint}</span>
+              </span>
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-brand-500" />
+            </RouteLink>
+          ))}
+        </div>
+      </div>
     </div>
   );
 };

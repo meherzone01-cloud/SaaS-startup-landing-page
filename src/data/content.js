@@ -1,228 +1,241 @@
-﻿import {
-  BarChart3,
-  Cloud,
+import {
+  BookOpenCheck,
   CreditCard,
-  Database,
-  FileText,
+  GraduationCap,
+  HeartHandshake,
   HelpCircle,
-  LayoutGrid,
   Layers,
-  MessageSquare,
-  MessageSquareQuote,
-  Monitor,
-  Plug,
+  Leaf,
+  Link2,
+  Network,
+  ReceiptText,
   ShieldCheck,
-  Sparkles,
-  Webhook,
-  Workflow,
-  Zap
+  ShoppingBag,
+  UserCheck,
+  Wallet,
+  Workflow
 } from "lucide-react";
 
+export const company = {
+  name: "Solenne",
+  tagline: "Wellness Collective",
+  email: "hello@solenne.example",
+  phone: "+1 (503) 555-0182",
+  address: "128 Botanical Row, Portland, OR"
+};
+
 export const navLinks = [
-  { label: "Features", href: "#features", icon: LayoutGrid },
-  { label: "Integrations", href: "#integrations", icon: Plug },
-  { label: "Showcase", href: "#showcase", icon: Monitor },
-  { label: "How It Works", href: "#how-it-works", icon: Workflow },
-  { label: "Pricing", href: "#pricing", icon: CreditCard },
-  { label: "Testimonials", href: "#testimonials", icon: MessageSquareQuote },
-  { label: "FAQ", href: "#faq", icon: HelpCircle }
+  { label: "Catalogue", to: "/products", icon: ShoppingBag },
+  { label: "Why Solenne", to: "/#features", icon: Layers },
+  { label: "How it works", to: "/#how-it-works", icon: Workflow },
+  { label: "Starter kits", to: "/#starter-kits", icon: CreditCard },
+  { label: "FAQ", to: "/#faq", icon: HelpCircle }
 ];
 
-export const trustedLogos = [
-  "Northwave",
-  "Signalux",
-  "NovaStack",
-  "Kinetic",
-  "Brightlabs",
-  "PulseCore"
+export const trustBadges = [
+  "Cruelty-free & vegan",
+  "Dermatologist tested",
+  "Non-GMO formulas",
+  "Recyclable packaging",
+  "GMP-certified labs",
+  "Carbon-neutral shipping"
 ];
 
-export const integrations = [
+export const platformHighlights = [
   {
-    icon: MessageSquare,
-    title: "Team chat",
-    description: "Send alerts and approvals into Slack or Microsoft Teams."
+    icon: Link2,
+    title: "Referral links",
+    description: "Personal links for every product and routine, ready to share in one tap."
   },
   {
-    icon: FileText,
-    title: "Docs sync",
-    description: "Auto-generate playbooks and update internal knowledge hubs."
+    icon: BookOpenCheck,
+    title: "Commission ledger",
+    description: "Every sales-volume commission line item is visible and itemised in real time."
   },
   {
-    icon: Database,
-    title: "Data warehouse",
-    description: "Stream product events into Snowflake, BigQuery, or Redshift."
+    icon: Network,
+    title: "Team overview",
+    description: "See your unilevel structure and product volume by level at a glance."
   },
   {
-    icon: CreditCard,
-    title: "Billing stack",
-    description: "Connect Stripe and Chargebee for automated revenue workflows."
+    icon: UserCheck,
+    title: "Distributor verification",
+    description: "A simple identity check keeps the marketplace trusted and compliant."
   },
   {
-    icon: Webhook,
-    title: "Custom triggers",
-    description: "Use secure webhooks for any custom or internal system."
+    icon: Wallet,
+    title: "Withdrawal requests",
+    description: "Request transfers from your earned balance and follow every status update."
   },
   {
-    icon: ShieldCheck,
-    title: "Security layer",
-    description: "Centralize audit logs, SCIM provisioning, and SSO signals."
+    icon: ShoppingBag,
+    title: "Catalogue & orders",
+    description: "Browse the full catalogue, reorder favourites, and track customer deliveries."
   }
 ];
 
 export const features = [
   {
-    icon: Layers,
-    title: "Modular workflow design",
-    description: "Build reusable automation blocks that flex with every product launch."
+    icon: HeartHandshake,
+    title: "Product-first income",
+    description: "Commissions are earned on product sales volume — never on recruitment or sign-up fees."
   },
   {
-    icon: BarChart3,
-    title: "Revenue-grade analytics",
-    description: "Track adoption, expansion, and retention with live dashboards and alerts."
+    icon: Network,
+    title: "Unilevel sales volume",
+    description: "A clear five-level unilevel plan rewards consistent retail volume across your team."
+  },
+  {
+    icon: ReceiptText,
+    title: "Open commission ledger",
+    description: "Every order, level, rate, and amount is itemised so earnings are easy to verify."
   },
   {
     icon: ShieldCheck,
-    title: "Enterprise security",
-    description: "SOC 2 ready, SSO enabled, and built with audit-friendly permissions."
+    title: "Compliance by design",
+    description: "Verification, honest claims, and a published income disclosure sit at the core of every account."
   },
   {
-    icon: Sparkles,
-    title: "AI copilots",
-    description: "Generate workflows, summaries, and action plans in seconds."
+    icon: Leaf,
+    title: "Premium botanical products",
+    description: "Small-batch skincare and nutrition made with traceable, ethically sourced ingredients."
   },
   {
-    icon: Zap,
-    title: "Instant orchestration",
-    description: "Trigger automations across your stack with event-driven logic."
-  },
-  {
-    icon: Cloud,
-    title: "Global reliability",
-    description: "Multi-region deployments with 99.99% uptime and fast response times."
+    icon: GraduationCap,
+    title: "Education & community",
+    description: "Product training, sharing tools, and local events help you grow with confidence."
   }
 ];
 
-export const showcase = [
+export const collections = [
   {
-    title: "Executive dashboard",
-    description: "Align leadership with a single view of revenue, health, and risk signals.",
-    image: "/images/showcase-dashboard.svg"
+    title: "Botanical skincare",
+    description: "Considered rituals for daily renewal, from cleansing to overnight repair.",
+    image: "/images/showcase-skincare.png"
   },
   {
-    title: "Analytics studio",
-    description: "Segment cohorts, drill down trends, and export investor-ready reports.",
-    image: "/images/showcase-analytics.svg"
+    title: "Daily nutrition",
+    description: "Clean, third-party-tested formulas for energy, recovery, and everyday balance.",
+    image: "/images/showcase-nutrition.png"
   },
   {
-    title: "Workflow builder",
-    description: "Map automations visually with templates for onboarding, support, and lifecycle.",
-    image: "/images/showcase-workflow.svg"
+    title: "Home & aroma",
+    description: "Botanical candles and mists that turn any room into a calm ritual.",
+    image: "/images/showcase-aroma.png"
   }
 ];
 
 export const steps = [
   {
-    title: "Connect your stack",
-    description: "Securely integrate tools like Slack, HubSpot, and Stripe in minutes."
+    title: "Choose your starter kit",
+    description: "Pick a distributor kit that fits your goals. Every kit includes products and onboarding."
   },
   {
-    title: "Design your workflow",
-    description: "Use templates or AI prompts to build automation flows without code."
+    title: "Share your referral link",
+    description: "Send customers straight to your personal catalogue for products and routines."
   },
   {
-    title: "Launch and optimize",
-    description: "Monitor performance, iterate fast, and scale with real-time insights."
+    title: "Earn on product volume",
+    description: "Commissions come from real product sales. Recruitment fees and sign-up bonuses? Never."
   }
 ];
 
-export const pricing = [
+export const starterKits = [
   {
-    name: "Starter",
-    price: "$29",
-    detail: "Per user / month",
-    description: "For early-stage teams launching their first automated workflows.",
+    name: "Customer",
+    price: "Free",
+    detail: "No membership fee",
+    description: "Shop the catalogue at retail, collect loyalty points, and manage refills.",
     features: [
-      "Up to 5 workspaces",
-      "Core automations",
-      "Email support",
-      "Community templates"
+      "Full catalogue access",
+      "Loyalty points on every order",
+      "Flexible refill subscriptions",
+      "30-day happiness guarantee"
     ],
-    cta: "Start free trial"
+    cta: "Shop as a customer",
+    to: "/products"
   },
   {
-    name: "Pro",
-    price: "$79",
-    detail: "Per user / month",
-    description: "Advanced orchestration and analytics for scaling product teams.",
+    name: "Starter Kit",
+    price: "$99",
+    detail: "One-time kit",
+    description: "Everything you need to begin sharing Solenne products with your circle.",
     features: [
-      "Unlimited workflows",
-      "AI workflow builder",
-      "Advanced analytics",
-      "Priority support",
-      "Team permissions"
+      "Renewal Serum + Daily Greens",
+      "Personal referral link & catalogue",
+      "Unilevel sales-volume account",
+      "Distributor onboarding course",
+      "Compliance starter guide"
     ],
-    cta: "Get started",
+    cta: "Become a distributor",
+    to: "/signup",
     highlighted: true
   },
   {
-    name: "Enterprise",
-    price: "Custom",
-    detail: "Annual billing",
-    description: "Security, compliance, and scale for global SaaS organizations.",
+    name: "Growth Kit",
+    price: "$249",
+    detail: "One-time kit",
+    description: "A larger product bundle and deeper training for building a steady business.",
     features: [
-      "Dedicated success team",
-      "Private cloud deployment",
-      "Custom SLAs",
-      "Security reviews",
-      "Unlimited collaborators"
+      "Three best-selling products + samples",
+      "Branded sharing tools & training library",
+      "One-to-one onboarding check-in",
+      "Priority distributor support",
+      "Quarterly volume bonus eligibility"
     ],
-    cta: "Talk to sales"
+    cta: "Choose Growth Kit",
+    to: "/signup"
   }
 ];
 
 export const testimonials = [
   {
-    name: "Jamie Rhodes",
-    role: "VP Product, NovaLayer",
+    name: "Amara Okafor",
+    role: "Customer, London",
     quote:
-      "We replaced four tools and cut ops overhead by 38% within a single quarter.",
+      "The Renewal Serum transformed my evening routine. My orders arrive on time, and the refill subscription makes it effortless.",
     avatar: "/avatars/avatar-1.svg"
   },
   {
-    name: "Priya Nair",
-    role: "Head of Ops, Lumina",
+    name: "Diego Ramírez",
+    role: "Distributor, Madrid",
     quote:
-      "The workflow builder is the cleanest experience our teams have adopted this year.",
+      "I share products I genuinely use. Seeing every sales-volume commission itemised on the ledger makes running my business simple.",
     avatar: "/avatars/avatar-2.svg"
   },
   {
-    name: "Marcus Lee",
-    role: "CTO, Gridline",
+    name: "Hanna Lindqvist",
+    role: "Distributor, Stockholm",
     quote:
-      "Instant insights into churn risks and expansion opportunities changed our roadmap.",
+      "The team overview helps me support new distributors without chasing spreadsheets. Everything lives in one calm dashboard.",
     avatar: "/avatars/avatar-3.svg"
   }
 ];
 
 export const faqs = [
   {
-    question: "How does the platform work?",
+    question: "How do distributors earn with Solenne?",
     answer:
-      "Connect your tools, design workflows in minutes, and deploy automations with live monitoring."
+      "Through a unilevel plan paid on product sales volume. Personal sales to customers earn 20%, and sales volume from up to five levels of your team earns 8% down to 0.5%. There are no recruitment fees, no sign-up bonuses, and no rewards for simply enrolling people."
   },
   {
-    question: "Can I cancel anytime?",
-    answer: "Yes. Upgrade, downgrade, or cancel anytime directly from your billing settings."
+    question: "Are recruitment-based commissions part of the plan?",
+    answer:
+      "No. Enrolling a distributor never generates a commission. Income depends entirely on real product sales to verified customers, and every commission line item is tied to a customer order in your ledger."
   },
   {
-    question: "Do you offer enterprise plans?",
+    question: "How do distributor verification and withdrawals work?",
     answer:
-      "Enterprise plans include private deployments, custom SLAs, onboarding, and security reviews."
+      "Before requesting a withdrawal, distributors complete a free identity and tax check. In this demo, verification packets and withdrawal requests are reviewed with mock data in the admin console — no money moves."
   },
   {
-    question: "Is support included?",
+    question: "What is included in a starter kit?",
     answer:
-      "Every plan includes onboarding resources, with priority response times for Pro and Enterprise."
+      "Starter kits are one-time product bundles that include your first products, a personal referral link, and onboarding training. They are product purchases, not fees for joining a team."
+  },
+  {
+    question: "Can customers shop without becoming a distributor?",
+    answer:
+      "Yes. Anyone can shop the full catalogue at retail, collect loyalty points, and manage refill subscriptions without joining the distributor network."
   }
 ];

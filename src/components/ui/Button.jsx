@@ -7,6 +7,7 @@
 };
 
 const sizes = {
+  sm: "px-4 py-2 text-xs",
   md: "px-5 py-3 text-sm",
   lg: "px-6 py-3.5 text-base"
 };
@@ -25,7 +26,7 @@ const Button = ({
   return (
     <Component
       {...(isButton ? { type } : {})}
-      className={`inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 ease-out active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-base-50 ${variants[variant]} ${sizes[size]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-200 ease-out active:translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-base-50 disabled:cursor-not-allowed disabled:opacity-60 disabled:active:translate-y-0 ${variants[variant]} ${sizes[size]} ${className}`}
       {...props}
     >
       {children}

@@ -1,4 +1,4 @@
-﻿import { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 
 const RouterContext = createContext({ route: "/", navigate: () => {} });
 
@@ -15,29 +15,69 @@ const normalizePath = (path) => {
   return clean.endsWith("/") ? clean.slice(0, -1) : clean;
 };
 
+const splitTarget = (to) => {
+  const [beforeHash, hash = ""] = (to || "/").split("#");
+  return { path: normalizePath(beforeHash), hash };
+};
+
+const scrollToAnchor = (anchor) => {
+  const element = document.getElementById(anchor);
+  if (element) {
+    element.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+};
+
 export const Router = ({ children }) => {
   const [route, setRoute] = useState(() => normalizePath(window.location.pathname));
+  const pendingAnchor = useRef(window.location.hash.replace("#", "") || null);
 
   useEffect(() => {
-    const handlePopState = () => setRoute(normalizePath(window.location.pathname));
+    const handlePopState = () => {
+      const nextPath = normalizePath(window.location.pathname);
+      const hash = window.location.hash.replace("#", "");
+      pendingAnchor.current = hash || null;
+      setRoute(nextPath);
+      if (hash) {
+        window.setTimeout(() => scrollToAnchor(hash), 80);
+      }
+    };
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
+  useEffect(() => {
+    if (!pendingAnchor.current) {
+      return undefined;
+    }
+
+    const anchor = pendingAnchor.current;
+    pendingAnchor.current = null;
+    const timer = window.setTimeout(() => scrollToAnchor(anchor), 60);
+    return () => window.clearTimeout(timer);
+  }, [route]);
+
   const navigate = (to) => {
-    const next = normalizePath(to);
-    if (next === route) {
+    const { path, hash } = splitTarget(to);
+
+    if (path === route) {
+      if (hash) {
+        window.history.pushState({}, "", `${path}#${hash}`);
+        scrollToAnchor(hash);
+      }
       return;
     }
 
-    window.history.pushState({}, "", next);
-    setRoute(next);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.history.pushState({}, "", `${path}${hash ? `#${hash}` : ""}`);
+    pendingAnchor.current = hash || null;
+    setRoute(path);
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
-  const value = useMemo(() => ({ route, navigate }), [route]);
-
-  return <RouterContext.Provider value={value}>{children}</RouterContext.Provider>;
+  return (
+    <RouterContext.Provider value={{ route, navigate }}>{children}</RouterContext.Provider>
+  );
 };
 
 export const useRouter = () => useContext(RouterContext);

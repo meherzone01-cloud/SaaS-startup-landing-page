@@ -1,11 +1,12 @@
-﻿import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import Container from "../ui/Container.jsx";
 import Button from "../ui/Button.jsx";
 import FadeIn from "../ui/FadeIn.jsx";
+import { company } from "../../data/content.js";
 import { RouteLink } from "../../router/Router.jsx";
 
 const CTA = () => (
-  <section id="cta" className="py-20">
+  <section id="join" className="py-20">
     <Container>
       <FadeIn>
         <div className="relative overflow-hidden rounded-3xl border border-base-800 bg-base-900 p-10 text-white shadow-soft md:p-14">
@@ -18,11 +19,11 @@ const CTA = () => (
                 Get started
               </p>
               <h2 className="font-display text-3xl font-semibold text-white md:text-4xl">
-                Start building with our platform today.
+                Ready to share wellness with your community?
               </h2>
               <p className="text-base text-base-200">
-                Launch a premium SaaS experience with a template built for conversions,
-                speed, and growth-ready teams.
+                Start as a customer, or join as a distributor in minutes. Product-first
+                commissions, transparent ledgers, and a team that has your back.
               </p>
             </div>
             <div className="flex flex-wrap gap-4">
@@ -32,16 +33,16 @@ const CTA = () => (
                 size="lg"
                 className="focus-visible:ring-offset-base-900"
               >
-                Start free trial <ArrowRight className="h-4 w-4" />
+                Become a distributor <ArrowRight className="h-4 w-4" />
               </Button>
               <Button
                 as="a"
-                href="mailto:hello@flowforge.io"
+                href={`mailto:${company.email}`}
                 variant="ghost"
                 size="lg"
                 className="border border-white/20 text-white hover:bg-white/10 focus-visible:ring-offset-base-900"
               >
-                Talk to sales
+                Talk to our team
               </Button>
             </div>
           </div>

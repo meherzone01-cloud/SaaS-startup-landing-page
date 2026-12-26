@@ -1,6 +1,6 @@
-﻿import Container from "../ui/Container.jsx";
+import Container from "../ui/Container.jsx";
 import FadeIn from "../ui/FadeIn.jsx";
-import { trustedLogos } from "../../data/content.js";
+import { trustBadges } from "../../data/content.js";
 
 const Trusted = () => (
   <section id="trusted" className="border-b border-base-200/70 bg-white py-12">
@@ -8,15 +8,15 @@ const Trusted = () => (
       <FadeIn>
         <div className="flex flex-col items-center gap-6">
           <p className="text-xs uppercase tracking-[0.3em] text-base-500">
-            Trusted by product teams at
+            Clean standards, verified at every step
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 text-sm font-semibold text-base-500">
-            {trustedLogos.map((logo) => (
+            {trustBadges.map((badge) => (
               <span
-                key={logo}
+                key={badge}
                 className="rounded-full border border-base-200 bg-base-50 px-4 py-2"
               >
-                {logo}
+                {badge}
               </span>
             ))}
           </div>
